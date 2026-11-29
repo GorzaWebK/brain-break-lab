@@ -829,5 +829,44 @@
     "hasOnline": false,
     "onlineNote": "",
     "enabled": true
+  },
+  {
+    "id": "pulse-parade",
+    "title": "Pulse Parade",
+    "description": "Pulse Parade is a feel-the-beat activity with no tutorials to read. Watch, listen, and tap in time with a cast of odd little characters. Nail the groove to earn a Superb rating; miss it and the beat moves on without you.",
+    "category": "Rhythm",
+    "url": "https://gorzaweba.github.io/Pulse-Parade/",
+    "thumbnail": "assets/thumbs/pulse-parade.webp",
+    "devices": [
+      "computer"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ],
+    "controls": [
+      {
+        "action": "The button",
+        "how": "Space, Enter, a mouse click, or a tap anywhere"
+      },
+      {
+        "action": "Hold and release",
+        "how": "Rocket Barber only: press, hold, and let go on the beat"
+      },
+      {
+        "action": "Pause",
+        "how": "Esc or the pause button. Switching tabs or apps pauses too."
+      },
+      {
+        "action": "Hits feel early or late?",
+        "how": "Run Calibrate from the title screen, or nudge the offset in Settings"
+      }
+    ],
+    "noTimer": false,
+    "needsSound": true,
+    "pcOnly": true,
+    "hasOnline": false,
+    "onlineNote": "",
+    "enabled": true
   }
 ]
