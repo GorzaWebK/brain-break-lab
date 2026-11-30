@@ -926,5 +926,36 @@
     "hasOnline": true,
     "onlineNote": "Has online features.",
     "enabled": true
+  },
+  {
+    "id": "tidebreaker",
+    "title": "Tidebreaker",
+    "description": "Pirate ship battles: up to six ships in a ring. Man the cannons, launch yourself across with the keg, patch your own ship with planks.",
+    "category": "Arena",
+    "url": "https://gorzawebk.github.io/tidebreaker/",
+    "thumbnail": "assets/thumbs/tidebreaker.webp",
+    "devices": [
+      "computer"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ],
+    "controls": [
+      {
+        "action": "Main action",
+        "how": "Space"
+      },
+      {
+        "action": "Look around",
+        "how": "Move the mouse (click the screen first)"
+      }
+    ],
+    "noTimer": false,
+    "needsSound": false,
+    "pcOnly": true,
+    "hasOnline": true,
+    "onlineNote": "Has online matches with other people (uses Firebase).",
+    "enabled": true
   }
 ]
