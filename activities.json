@@ -868,5 +868,63 @@
     "hasOnline": false,
     "onlineNote": "",
     "enabled": true
+  },
+  {
+    "id": "zmasher",
+    "title": "Zmasher",
+    "description": "Top-down horde-defence strategy for the browser. You get a budget and a city map. Place garrisons, snipers, walls and safe zones, then watch the outbreak spread street by street and see whether your plan holds.",
+    "category": "Strategy",
+    "url": "https://gorzaweba.github.io/Zmasher/",
+    "thumbnail": "assets/thumbs/zmasher.webp",
+    "devices": [
+      "computer",
+      "tablet",
+      "phone"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "controls": [
+      {
+        "action": "Pan, zoom",
+        "how": "Drag, wheel, or ← ↑ → ↓ and + −, or One-finger drag, pinch"
+      },
+      {
+        "action": "Pick a tool",
+        "how": "Click it in the tray, or 1 to 9, C corridor, H hold point, or Tap it in the tray"
+      },
+      {
+        "action": "Place",
+        "how": "Click the map; Enter confirms the preview, or Tap twice: once to see it, once to place it"
+      },
+      {
+        "action": "Inspect or remove",
+        "how": "Click a placed symbol; Delete removes it, or Tap, or long-press for the card"
+      },
+      {
+        "action": "Undo, redo",
+        "how": "Ctrl+Z, Ctrl+Y, or Arrow buttons beside the siren"
+      },
+      {
+        "action": "Sound the siren",
+        "how": "The siren button, or Enter twice, or Siren button"
+      },
+      {
+        "action": "Call-ins",
+        "how": "Q W E R T Y, then click or drag on the map, or Tap the call-in, then tap or drag"
+      },
+      {
+        "action": "Speed",
+        "how": "Space pauses;, and. step through 0.5x, 1x, 2x, 4x, or Speed strip"
+      }
+    ],
+    "noTimer": false,
+    "needsSound": false,
+    "pcOnly": false,
+    "hasOnline": true,
+    "onlineNote": "Has online features.",
+    "enabled": true
   }
 ]
