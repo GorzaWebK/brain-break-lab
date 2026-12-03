@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check activities.json (fields, thumbnails, every URL returns 200)
+      - name: Check activities.json (fields, thumbnails, every switched-on activity returns 200)
         run: node tools/check.mjs
 
   deploy:

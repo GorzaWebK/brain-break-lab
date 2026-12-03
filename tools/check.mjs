@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks activities.json before the site is deployed.
-//   node tools/check.mjs            full check, including that every URL answers HTTP 200
+//   node tools/check.mjs            full check, including that every switched-on activity answers HTTP 200
 //   node tools/check.mjs --offline  skip the network check
 // Exits with code 1 if anything is wrong. Needs Node 18 or newer (built-in fetch). No packages.
 
@@ -84,8 +84,10 @@ async function checkUrl(a) {
   }
 }
 
+// Only switched-on activities must load. A switched-off one may be gone (renamed or
+// deleted repo), and switching it off has to stay possible so the site can still deploy.
 if (!offline) {
-  await Promise.all(list.filter(a => a && typeof a.url === 'string').map(checkUrl));
+  await Promise.all(list.filter(a => a && a.enabled === true && typeof a.url === 'string').map(checkUrl));
 }
 
 const on = list.filter(a => a && a.enabled === true).length;
@@ -93,4 +95,4 @@ if (errors.length) {
   console.error(`✗ ${errors.length} problem(s) in activities.json:\n  - ${errors.join('\n  - ')}`);
   process.exit(1);
 }
-console.log(`✓ activities.json is fine: ${list.length} activities (${on} switched on)${offline ? ', URLs not checked (--offline)' : ', every URL answered HTTP 200'}.`);
+console.log(`✓ activities.json is fine: ${list.length} activities (${on} switched on)${offline ? ', URLs not checked (--offline)' : ', every switched-on URL answered HTTP 200'}.`);

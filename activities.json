@@ -838,11 +838,14 @@
     "url": "https://gorzaweba.github.io/Pulse-Parade/",
     "thumbnail": "assets/thumbs/pulse-parade.webp",
     "devices": [
-      "computer"
+      "computer",
+      "tablet",
+      "phone"
     ],
     "inputs": [
       "keyboard",
-      "mouse"
+      "mouse",
+      "touch"
     ],
     "controls": [
       {
@@ -864,7 +867,7 @@
     ],
     "noTimer": false,
     "needsSound": true,
-    "pcOnly": true,
+    "pcOnly": false,
     "hasOnline": false,
     "onlineNote": "",
     "enabled": true

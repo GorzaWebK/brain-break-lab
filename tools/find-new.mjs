@@ -162,9 +162,26 @@ function slug(title) {
 async function draft({ repo, url }) {
   const html = await getText(url);
   const origin = new URL(url).origin;
-  let code = html;
-  const srcs = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => new URL(m[1], url)).filter(u => u.origin === origin).slice(0, 10);
-  for (const u of srcs) { try { code += '\n' + (await getText(u.href)).slice(0, 3_000_000); } catch {} }
+  // Read the page's own scripts and the files they import (ES modules), a few levels deep,
+  // so touch handling, online services or chat in a second-level file aren't missed.
+  const IMPORT = /(?:\bimport\s*(?:[\w$*{}\s,]+\s*from\s*)?|\bexport\s*[\w$*{}\s,]+\s*from\s*|\bimport\s*\(\s*)["']([^"'\s]+\.m?js)["']/g;
+  const linked = (text, base) => [...text.matchAll(IMPORT)].map(m => { try { return new URL(m[1], base).href; } catch { return null; } }).filter(Boolean);
+  let code = html, filesRead = 0;
+  const seen = new Set();
+  let queue = [...[...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => new URL(m[1], url).href), ...linked(html, url)];
+  for (let depth = 0; depth < 4 && queue.length; depth++) {
+    const next = [];
+    for (const href of queue) {
+      if (seen.has(href) || seen.size >= 80 || new URL(href).origin !== origin) continue;
+      seen.add(href);
+      let js;
+      try { js = (await getText(href)).slice(0, 3_000_000); } catch { continue; }
+      code += '\n' + js; filesRead++;
+      next.push(...linked(js, href));
+    }
+    queue = next;
+  }
+  console.log(`- ${repo.full_name}: read ${filesRead} script file(s)`);
   let readme = '';
   try { readme = await gh(`/repos/${repo.full_name}/readme`, 'application/vnd.github.raw+json'); } catch {}
   const metaDesc = (html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)/i) || [])[1] || '';
@@ -224,7 +241,8 @@ async function draft({ repo, url }) {
       noTimer: false,
       needsSound: category === 'Rhythm',
       pcOnly, hasOnline, onlineNote,
-      enabled: !chat,
+      // Anything that goes online (leaderboards, matches, chat) waits for a person to check it.
+      enabled: !hasOnline,
     },
     notes: { repo: repo.html_url, controlsFrom, chat },
     repo, html,
@@ -366,7 +384,9 @@ if (bodyFile) {
       `- Controls: ${n.controlsFrom}`,
       `- Thumbnail: made from ${n.thumbFrom}`,
       `- Online features: ${e.hasOnline ? e.onlineNote : 'none found'}`,
-      ...(n.chat ? ['- **It looks like it has text chat with other players, so it was added switched off.** To show it, set `"enabled": true` for it in `activities.json`.'] : []),
+      ...(e.enabled ? [] : [
+        `- **It has online features${n.chat ? ', and it looks like it has text chat with other players' : ''}, so it was added switched off.** Try it and check what pupils could see or send online (public games, names other players can see, chat), and fix the online note in \`activities.json\` if it's wrong. To show it, set \`"enabled": true\` for it.`,
+      ]),
       '',
     ]),
     '---',

@@ -50,7 +50,7 @@ Once a day, `.github/workflows/new-activities.yml` checks the GitHub accounts li
 - runs the same check as the deploy, commits the new entries straight to `main` and **publishes the site**. There's no pull request to merge;
 - opens an issue called **Added to the site: …** listing what was added, with a link to each one, so you hear about it. Nothing needs doing; close it once read.
 
-The descriptions, categories and controls are guesses, so they may need a tidy now and then. Anything that looks like it has **text chat with other players** is added switched off (`"enabled": false`) and the issue says so.
+The descriptions, categories and controls are guesses, so they may need a tidy now and then. Anything with **online features** (leaderboards, online matches, chat, anything that talks to a server) is added **switched off** (`"enabled": false`), and the issue says what to check before you switch it on.
 
 - To take an activity off the site, set `"enabled": false` for it in `activities.json`.
 - To run the check straight away: **Actions → Look for new activities → Run workflow**.
@@ -69,7 +69,7 @@ npx serve .        # or: python -m http.server 8000
 ## Checks
 
 ```bash
-node tools/check.mjs            # fields, thumbnails, every URL returns HTTP 200
+node tools/check.mjs            # fields, thumbnails, every switched-on activity returns HTTP 200
 node tools/check.mjs --offline  # skip the network part
 ```
 

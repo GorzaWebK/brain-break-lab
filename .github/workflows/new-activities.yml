@@ -4,8 +4,8 @@ name: Look for new activities
 # GitHub Pages projects. Any that are found are added to activities.json (with a
 # thumbnail), committed straight to this branch and published. An issue lists
 # what was added, so whoever looks after the site hears about it.
-# Anything that looks like it has text chat with other players is added
-# switched off ("enabled": false).
+# Anything with online features is added switched off ("enabled": false) until
+# a person has checked it.
 on:
   schedule:
     - cron: '23 6 * * *'
