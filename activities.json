@@ -960,5 +960,59 @@
     "hasOnline": true,
     "onlineNote": "Has online matches with other people (uses Firebase).",
     "enabled": true
+  },
+  {
+    "id": "harbour-defence",
+    "title": "Harbour Defence",
+    "description": "Pirate ships are sailing up the channel towards your harbour. Build guns on the shore, upgrade them, and sink the ships before they get through.",
+    "category": "Strategy",
+    "url": "https://gorzawebk.github.io/harbour-defence/",
+    "thumbnail": "assets/thumbs/harbour-defence.webp",
+    "devices": [
+      "computer",
+      "tablet",
+      "phone"
+    ],
+    "inputs": [
+      "mouse",
+      "keyboard",
+      "touch"
+    ],
+    "controls": [
+      {
+        "action": "Pick a gun",
+        "how": "Tap its card, or 1 – 4"
+      },
+      {
+        "action": "Build",
+        "how": "Click the land, or tap it and then tap Build"
+      },
+      {
+        "action": "Upgrade or sell a gun",
+        "how": "Tap the gun, or hover and press U / S"
+      },
+      {
+        "action": "Start the next wave",
+        "how": "Start wave button, or Space"
+      },
+      {
+        "action": "Pause",
+        "how": "⏸ button, P or Esc"
+      },
+      {
+        "action": "Double speed",
+        "how": "1× button or F"
+      },
+      {
+        "action": "Mute",
+        "how": "🔊 button or M"
+      }
+    ],
+    "noTimer": false,
+    "needsSound": false,
+    "pcOnly": false,
+    "hasOnline": false,
+    "onlineNote": "",
+    "enabled": true
   }
 ]
